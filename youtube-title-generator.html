@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Title Generator — Clickable Video Title Ideas | TubeCraft Studio</title>
+<meta name="description" content="Generate YouTube title ideas by topic and style: tutorial, list, question, story or bold claim. Copy the one that fits your video.">
+<meta name="keywords" content="youtube title generator, video title ideas, catchy youtube titles, title generator for youtube">
+<link rel="canonical" href="https://huain12.github.io/youtube-tools/youtube-title-generator.html">
+<meta name="theme-color" content="#17181c">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TubeCraft Studio">
+<meta property="og:title" content="YouTube Title Generator — Clickable Video Title Ideas | TubeCraft Studio">
+<meta property="og:description" content="Generate YouTube title ideas by topic and style: tutorial, list, question, story or bold claim. Copy the one that fits your video.">
+<meta property="og:url" content="https://huain12.github.io/youtube-tools/youtube-title-generator.html">
+<meta property="og:image" content="https://huain12.github.io/youtube-tools/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YouTube Title Generator — Clickable Video Title Ideas | TubeCraft Studio">
+<meta name="twitter:description" content="Generate YouTube title ideas by topic and style: tutorial, list, question, story or bold claim. Copy the one that fits your video.">
+<meta name="twitter:image" content="https://huain12.github.io/youtube-tools/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "YouTube Title Generator", "url": "https://huain12.github.io/youtube-tools/youtube-title-generator.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Generate YouTube title ideas by topic and style: tutorial, list, question, story or bold claim. Copy the one that fits your video."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long should a YouTube title be?", "acceptedAnswer": {"@type": "Answer", "text": "Aim for roughly 40\u201360 characters. Longer titles get cut off on mobile, and the cut-off point is usually where the interesting part sits. Put the topic early."}}, {"@type": "Question", "name": "Is clickbait worth it?", "acceptedAnswer": {"@type": "Answer", "text": "A title that promises more than the video delivers earns a click and loses the viewer in seconds, which hurts retention. Curiosity is fine; a false promise is not."}}, {"@type": "Question", "name": "Should I put keywords in the title?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 the phrase viewers search for should appear naturally, ideally near the start. That helps both search matching and a human deciding whether to tap."}}, {"@type": "Question", "name": "Can I use these titles as-is?", "acceptedAnswer": {"@type": "Answer", "text": "Use them as drafts. Swap in your real numbers, results and specifics so the title describes your video, not a template."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/youtube-tools/"}, {"@type": "ListItem", "position": 2, "name": "YouTube Title Generator", "item": "https://huain12.github.io/youtube-tools/youtube-title-generator.html"}]}</script>
+</head>
+<body data-tool="youtube-title-generator">
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></span><span>TubeCraft<small>Studio · YouTube Tools</small></span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="youtube-thumbnail-downloader.html">Thumbnail Downloader</a><a href="youtube-tag-generator.html">Tag Generator</a><a href="youtube-title-generator.html" aria-current="page">Title Generator</a><a href="youtube-description-generator.html">Description Generator</a><a href="youtube-hashtag-generator.html">Hashtag Generator</a></nav>
+<button id="themeBtn" type="button" aria-label="Toggle dark or light theme">☾ Dark</button>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span aria-current="page">YouTube Title Generator</span></nav>
+<div class="hero" style="padding-top:18px"><p class="eyebrow">Tool 03 · Free · No sign-up</p>
+<h1>YouTube Title Generator</h1><p class="lede">A page of honest, clickable title options for your topic — pick, tweak, publish.</p></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="panel">
+<label for="titleTopic">Video topic</label>
+<input type="text" id="titleTopic" placeholder="e.g. old door turned into a luxury bed" autocomplete="off">
+<label for="titleStyle">Title style</label>
+<select id="titleStyle">
+<option value="tutorial">Tutorial — clear how-to</option>
+<option value="list">List — numbered tips</option>
+<option value="question">Question — open a loop</option>
+<option value="story">Story — first person</option>
+<option value="bold">Bold — strong claim</option>
+</select>
+<div class="actions"><button class="btn" id="genTitles" type="button">Generate titles</button>
+<span class="note">Character counts help you stay inside the mobile cut-off.</span></div>
+<ul class="titlelist" id="titleResults"></ul>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ function run(){
+   var titles=TubeCraft.generateTitles(document.getElementById("titleTopic").value,document.getElementById("titleStyle").value);
+   document.getElementById("titleResults").innerHTML=titles.map(function(t){
+     return "<li><span>"+t.replace(/</g,"&lt;")+' <small class="count">('+t.length+' chars)</small></span>'+
+     '<button class="btn small ghost" type="button" data-title="'+t.replace(/"/g,"&quot;")+'">Copy</button></li>';
+   }).join("")||'<li><span>Type a topic first.</span></li>';
+   document.querySelectorAll("[data-title]").forEach(function(b){
+     b.addEventListener("click",function(){window.tcCopy(b.getAttribute("data-title"),b);});
+   });
+ }
+ document.getElementById("genTitles").addEventListener("click",run);
+ document.getElementById("titleTopic").addEventListener("keydown",function(e){if(e.key==="Enter")run();});
+});
+</script>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<h2>How to use it</h2><ol class="steps"><li>Enter the topic of your video in a few words.</li><li>Choose a style — tutorial, list, question, story or bold.</li><li>Generate, then copy a title and adjust the details to match your video exactly.</li></ol>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<p>A title has one job: tell the right viewer, in about two seconds, that this video is for them. The generator below writes options in five proven shapes so you can compare angles instead of staring at a blank box.</p>
+<h2>The five styles</h2>
+<ul><li><strong>Tutorial</strong> — clear how-to phrasing for search traffic.</li>
+<li><strong>List</strong> — numbered promises that set a clear expectation.</li>
+<li><strong>Question</strong> — opens a loop the video then closes.</li>
+<li><strong>Story</strong> — first-person framing for build, challenge and journey videos.</li>
+<li><strong>Bold</strong> — a strong claim, only use it when the video proves it.</li></ul>
+<p>Generate a batch, shortlist two or three, and read them next to your thumbnail text. Title and thumbnail should complement each other, not repeat the same words.</p>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<h2>Frequently asked questions</h2><details><summary>How long should a YouTube title be?</summary><p>Aim for roughly 40–60 characters. Longer titles get cut off on mobile, and the cut-off point is usually where the interesting part sits. Put the topic early.</p></details><details><summary>Is clickbait worth it?</summary><p>A title that promises more than the video delivers earns a click and loses the viewer in seconds, which hurts retention. Curiosity is fine; a false promise is not.</p></details><details><summary>Should I put keywords in the title?</summary><p>Yes — the phrase viewers search for should appear naturally, ideally near the start. That helps both search matching and a human deciding whether to tap.</p></details><details><summary>Can I use these titles as-is?</summary><p>Use them as drafts. Swap in your real numbers, results and specifics so the title describes your video, not a template.</p></details>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<h2>More tools in the studio</h2><div class="toolgrid"><div class="card"><span class="num">01</span><h3><a href="youtube-thumbnail-downloader.html">Thumbnail Downloader</a></h3><p>Get the cover image from any public video, in every size YouTube stores.</p><a class="btn small ghost" href="youtube-thumbnail-downloader.html">Open tool</a></div><div class="card"><span class="num">02</span><h3><a href="youtube-tag-generator.html">Tag Generator</a></h3><p>Turn one topic into a clean, copy-ready tag list that fits the 500-character limit.</p><a class="btn small ghost" href="youtube-tag-generator.html">Open tool</a></div><div class="card"><span class="num">04</span><h3><a href="youtube-description-generator.html">Description Generator</a></h3><p>A structured description with chapters, links and hashtags — fill the brackets, paste, done.</p><a class="btn small ghost" href="youtube-description-generator.html">Open tool</a></div><div class="card"><span class="num">05</span><h3><a href="youtube-hashtag-generator.html">Hashtag Generator</a></h3><p>Relevant hashtags for your topic, grouped and ready to copy into your description.</p><a class="btn small ghost" href="youtube-hashtag-generator.html">Open tool</a></div></div>
+<div class="ad-slot" aria-hidden="true"></div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h4>TubeCraft Studio</h4><p style="margin:0">Five focused tools for people who publish on YouTube. Free, in your browser, no sign-up.</p></div>
+<div><h4>Tools</h4><ul><li><a href="youtube-thumbnail-downloader.html">YouTube Thumbnail Downloader</a></li><li><a href="youtube-tag-generator.html">YouTube Tag Generator</a></li><li><a href="youtube-title-generator.html">YouTube Title Generator</a></li><li><a href="youtube-description-generator.html">YouTube Description Generator</a></li><li><a href="youtube-hashtag-generator.html">YouTube Hashtag Generator</a></li></ul></div>
+<div><h4>More free tools</h4><ul><li><a href="https://huain12.github.io/youtube-downloader-tools/">YouTube Downloader Tools</a></li><li><a href="https://huain12.github.io/mp3-tools/">MP3 Tools</a></li><li><a href="https://huain12.github.io/mp4-tools/">MP4 Tools</a></li></ul></div>
+<div><h4>Site</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+</div>
+<div class="legal">© 2026 TubeCraft Studio. Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC. Thumbnails and video metadata belong to their respective creators.</div>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/ads.js"></script>
+</body></html>

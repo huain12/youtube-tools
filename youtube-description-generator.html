@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Description Generator — Chapters, Links &amp; Hashtags | TubeCraft Studio</title>
+<meta name="description" content="Build a complete YouTube description from your topic: opening summary, timestamp chapters, link placeholders and hashtags, ready to paste.">
+<meta name="keywords" content="youtube description generator, video description template, youtube description, description maker">
+<link rel="canonical" href="https://huain12.github.io/youtube-tools/youtube-description-generator.html">
+<meta name="theme-color" content="#17181c">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TubeCraft Studio">
+<meta property="og:title" content="YouTube Description Generator — Chapters, Links &amp; Hashtags | TubeCraft Studio">
+<meta property="og:description" content="Build a complete YouTube description from your topic: opening summary, timestamp chapters, link placeholders and hashtags, ready to paste.">
+<meta property="og:url" content="https://huain12.github.io/youtube-tools/youtube-description-generator.html">
+<meta property="og:image" content="https://huain12.github.io/youtube-tools/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YouTube Description Generator — Chapters, Links &amp; Hashtags | TubeCraft Studio">
+<meta name="twitter:description" content="Build a complete YouTube description from your topic: opening summary, timestamp chapters, link placeholders and hashtags, ready to paste.">
+<meta name="twitter:image" content="https://huain12.github.io/youtube-tools/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "YouTube Description Generator", "url": "https://huain12.github.io/youtube-tools/youtube-description-generator.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Build a complete YouTube description from your topic: opening summary, timestamp chapters, link placeholders and hashtags, ready to paste."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long should a description be?", "acceptedAnswer": {"@type": "Answer", "text": "Two or three useful sentences up front, then chapters and links. The first 100\u2013150 characters are what show in search results, so the opening line should say plainly what the video covers."}}, {"@type": "Question", "name": "How do timestamp chapters work?", "acceptedAnswer": {"@type": "Answer", "text": "List timestamps in order starting at 0:00, each on its own line with a short label, with at least three chapters at least 10 seconds apart. YouTube then turns them into clickable chapters."}}, {"@type": "Question", "name": "How many hashtags belong in a description?", "acceptedAnswer": {"@type": "Answer", "text": "Three to five relevant ones. YouTube displays the first three above your title; stuffing in dozens looks spammy and can get them ignored entirely."}}, {"@type": "Question", "name": "Where do links go?", "acceptedAnswer": {"@type": "Answer", "text": "Below the summary and chapters. Put the most important link first, and say what it is \u2014 a bare URL with no label earns very few clicks."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/youtube-tools/"}, {"@type": "ListItem", "position": 2, "name": "YouTube Description Generator", "item": "https://huain12.github.io/youtube-tools/youtube-description-generator.html"}]}</script>
+</head>
+<body data-tool="youtube-description-generator">
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></span><span>TubeCraft<small>Studio · YouTube Tools</small></span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="youtube-thumbnail-downloader.html">Thumbnail Downloader</a><a href="youtube-tag-generator.html">Tag Generator</a><a href="youtube-title-generator.html">Title Generator</a><a href="youtube-description-generator.html" aria-current="page">Description Generator</a><a href="youtube-hashtag-generator.html">Hashtag Generator</a></nav>
+<button id="themeBtn" type="button" aria-label="Toggle dark or light theme">☾ Dark</button>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span aria-current="page">YouTube Description Generator</span></nav>
+<div class="hero" style="padding-top:18px"><p class="eyebrow">Tool 04 · Free · No sign-up</p>
+<h1>YouTube Description Generator</h1><p class="lede">A structured description with chapters, links and hashtags — fill the brackets, paste, done.</p></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="panel">
+<label for="descTopic">Video topic</label>
+<input type="text" id="descTopic" placeholder="e.g. turning an old ladder into a bookshelf" autocomplete="off">
+<label for="descDetails">One line of detail (optional)</label>
+<input type="text" id="descDetails" placeholder="e.g. built in one afternoon with basic tools" autocomplete="off">
+<label for="descChannel">Channel name (optional)</label>
+<input type="text" id="descChannel" placeholder="e.g. Genius Builds" autocomplete="off">
+<div class="actions"><button class="btn" id="genDesc" type="button">Generate description</button>
+<button class="btn ghost" type="button" data-copy-target="descOut">Copy description</button>
+<span class="count" id="descCount"></span></div>
+<label for="descOut">Your description</label>
+<textarea class="out" id="descOut" style="min-height:320px" placeholder="Your description will appear here. Replace the bracketed placeholders and timestamps before publishing."></textarea>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ var out=document.getElementById("descOut"),c=document.getElementById("descCount");
+ function count(){c.textContent=out.value?out.value.length+" / 5000 characters":"";}
+ document.getElementById("genDesc").addEventListener("click",function(){
+   out.value=TubeCraft.generateDescription({
+     topic:document.getElementById("descTopic").value,
+     details:document.getElementById("descDetails").value,
+     channel:document.getElementById("descChannel").value});
+   count();
+ });
+ out.addEventListener("input",count);
+});
+</script>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<h2>How to use it</h2><ol class="steps"><li>Enter your video topic and a sentence or two of detail.</li><li>Add your channel name if you want it in the sign-off.</li><li>Generate, copy, then replace the bracketed placeholders and real timestamps in YouTube Studio.</li></ol>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<p>A description is part summary, part table of contents, part signpost. This generator lays out all three in the order viewers and YouTube expect, with clearly marked placeholders for the parts only you can fill in.</p>
+<h2>What you get</h2>
+<ul><li>An opening summary built from your topic and details.</li>
+<li>A chapters block with placeholder timestamps to replace with your real ones.</li>
+<li>Labelled link slots for your site, socials and related videos.</li>
+<li>A short, relevant hashtag line at the end.</li></ul>
+<p>Edit before you publish: real timestamps, real links, and one honest sentence about who the video helps will do more than any template trick.</p>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<h2>Frequently asked questions</h2><details><summary>How long should a description be?</summary><p>Two or three useful sentences up front, then chapters and links. The first 100–150 characters are what show in search results, so the opening line should say plainly what the video covers.</p></details><details><summary>How do timestamp chapters work?</summary><p>List timestamps in order starting at 0:00, each on its own line with a short label, with at least three chapters at least 10 seconds apart. YouTube then turns them into clickable chapters.</p></details><details><summary>How many hashtags belong in a description?</summary><p>Three to five relevant ones. YouTube displays the first three above your title; stuffing in dozens looks spammy and can get them ignored entirely.</p></details><details><summary>Where do links go?</summary><p>Below the summary and chapters. Put the most important link first, and say what it is — a bare URL with no label earns very few clicks.</p></details>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<h2>More tools in the studio</h2><div class="toolgrid"><div class="card"><span class="num">01</span><h3><a href="youtube-thumbnail-downloader.html">Thumbnail Downloader</a></h3><p>Get the cover image from any public video, in every size YouTube stores.</p><a class="btn small ghost" href="youtube-thumbnail-downloader.html">Open tool</a></div><div class="card"><span class="num">02</span><h3><a href="youtube-tag-generator.html">Tag Generator</a></h3><p>Turn one topic into a clean, copy-ready tag list that fits the 500-character limit.</p><a class="btn small ghost" href="youtube-tag-generator.html">Open tool</a></div><div class="card"><span class="num">03</span><h3><a href="youtube-title-generator.html">Title Generator</a></h3><p>A page of honest, clickable title options for your topic — pick, tweak, publish.</p><a class="btn small ghost" href="youtube-title-generator.html">Open tool</a></div><div class="card"><span class="num">05</span><h3><a href="youtube-hashtag-generator.html">Hashtag Generator</a></h3><p>Relevant hashtags for your topic, grouped and ready to copy into your description.</p><a class="btn small ghost" href="youtube-hashtag-generator.html">Open tool</a></div></div>
+<div class="ad-slot" aria-hidden="true"></div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h4>TubeCraft Studio</h4><p style="margin:0">Five focused tools for people who publish on YouTube. Free, in your browser, no sign-up.</p></div>
+<div><h4>Tools</h4><ul><li><a href="youtube-thumbnail-downloader.html">YouTube Thumbnail Downloader</a></li><li><a href="youtube-tag-generator.html">YouTube Tag Generator</a></li><li><a href="youtube-title-generator.html">YouTube Title Generator</a></li><li><a href="youtube-description-generator.html">YouTube Description Generator</a></li><li><a href="youtube-hashtag-generator.html">YouTube Hashtag Generator</a></li></ul></div>
+<div><h4>More free tools</h4><ul><li><a href="https://huain12.github.io/youtube-downloader-tools/">YouTube Downloader Tools</a></li><li><a href="https://huain12.github.io/mp3-tools/">MP3 Tools</a></li><li><a href="https://huain12.github.io/mp4-tools/">MP4 Tools</a></li></ul></div>
+<div><h4>Site</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+</div>
+<div class="legal">© 2026 TubeCraft Studio. Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC. Thumbnails and video metadata belong to their respective creators.</div>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/ads.js"></script>
+</body></html>

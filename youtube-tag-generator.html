@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Tag Generator — Copy-Ready Tags Under 500 Characters | TubeCraft Studio</title>
+<meta name="description" content="Enter your video topic and get relevant YouTube tags with a live character count, ready to paste into YouTube Studio. Free and instant.">
+<meta name="keywords" content="youtube tag generator, youtube tags, video tags generator, tags for youtube, seo tags">
+<link rel="canonical" href="https://huain12.github.io/youtube-tools/youtube-tag-generator.html">
+<meta name="theme-color" content="#17181c">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TubeCraft Studio">
+<meta property="og:title" content="YouTube Tag Generator — Copy-Ready Tags Under 500 Characters | TubeCraft Studio">
+<meta property="og:description" content="Enter your video topic and get relevant YouTube tags with a live character count, ready to paste into YouTube Studio. Free and instant.">
+<meta property="og:url" content="https://huain12.github.io/youtube-tools/youtube-tag-generator.html">
+<meta property="og:image" content="https://huain12.github.io/youtube-tools/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YouTube Tag Generator — Copy-Ready Tags Under 500 Characters | TubeCraft Studio">
+<meta name="twitter:description" content="Enter your video topic and get relevant YouTube tags with a live character count, ready to paste into YouTube Studio. Free and instant.">
+<meta name="twitter:image" content="https://huain12.github.io/youtube-tools/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "YouTube Tag Generator", "url": "https://huain12.github.io/youtube-tools/youtube-tag-generator.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Enter your video topic and get relevant YouTube tags with a live character count, ready to paste into YouTube Studio. Free and instant."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tags should a video have?", "acceptedAnswer": {"@type": "Answer", "text": "YouTube allows 500 characters of tags in total. Most well-optimised videos use somewhere between 10 and 25 tags that mix one exact topic phrase, a few close variations and broader category terms."}}, {"@type": "Question", "name": "Do tags still matter for ranking?", "acceptedAnswer": {"@type": "Answer", "text": "They matter less than your title, thumbnail and watch time, but they still help YouTube understand misspellings, alternate phrasings and the exact topic of a new upload. Treat them as supporting metadata, not a ranking trick."}}, {"@type": "Question", "name": "Should I copy a competitor's tags?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tags that do not describe your own video can be treated as misleading metadata. Use tags that honestly match your content."}}, {"@type": "Question", "name": "Why is there a character counter?", "acceptedAnswer": {"@type": "Answer", "text": "YouTube Studio rejects tag lists over 500 characters. The counter here turns red before you paste, so you never lose the list to an error message."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/youtube-tools/"}, {"@type": "ListItem", "position": 2, "name": "YouTube Tag Generator", "item": "https://huain12.github.io/youtube-tools/youtube-tag-generator.html"}]}</script>
+</head>
+<body data-tool="youtube-tag-generator">
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></span><span>TubeCraft<small>Studio · YouTube Tools</small></span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="youtube-thumbnail-downloader.html">Thumbnail Downloader</a><a href="youtube-tag-generator.html" aria-current="page">Tag Generator</a><a href="youtube-title-generator.html">Title Generator</a><a href="youtube-description-generator.html">Description Generator</a><a href="youtube-hashtag-generator.html">Hashtag Generator</a></nav>
+<button id="themeBtn" type="button" aria-label="Toggle dark or light theme">☾ Dark</button>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span aria-current="page">YouTube Tag Generator</span></nav>
+<div class="hero" style="padding-top:18px"><p class="eyebrow">Tool 02 · Free · No sign-up</p>
+<h1>YouTube Tag Generator</h1><p class="lede">Turn one topic into a clean, copy-ready tag list that fits the 500-character limit.</p></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="panel">
+<label for="tagTopic">Video topic</label>
+<input type="text" id="tagTopic" placeholder="e.g. pallet wood garden bench" autocomplete="off">
+<label for="tagExtra">Extra keywords (optional, comma separated)</label>
+<input type="text" id="tagExtra" placeholder="e.g. diy furniture, upcycled wood" autocomplete="off">
+<div class="actions"><button class="btn" id="genTags" type="button">Generate tags</button>
+<button class="btn ghost" type="button" data-copy-target="tagOut">Copy all tags</button>
+<span class="count" id="tagCount"></span></div>
+<label for="tagOut">Your tags</label>
+<textarea class="out" id="tagOut" readonly placeholder="Your tag list will appear here, ready to paste into YouTube Studio."></textarea>
+<p class="note">YouTube allows 500 characters of tags. This list is trimmed to fit — delete anything that does not honestly describe your video.</p>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ function run(){
+   var tags=TubeCraft.generateTags(document.getElementById("tagTopic").value,document.getElementById("tagExtra").value);
+   var out=document.getElementById("tagOut");out.value=tags.join(", ");
+   var c=document.getElementById("tagCount");
+   c.textContent=tags.length?tags.length+" tags · "+out.value.length+" / 500 characters":"";
+   c.classList.toggle("over",out.value.length>500);
+ }
+ document.getElementById("genTags").addEventListener("click",run);
+ document.getElementById("tagTopic").addEventListener("keydown",function(e){if(e.key==="Enter")run();});
+});
+</script>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<h2>How to use it</h2><ol class="steps"><li>Type your video topic the way a viewer would search for it.</li><li>Add optional extra keywords, separated by commas.</li><li>Copy the whole list, or remove tags you do not want first.</li></ol>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<p>Good tags are boring on purpose: the exact phrase people search, the natural variations of it, and the wider category your video sits in. This generator builds that mix from your topic and keeps the whole list inside YouTube's 500-character limit.</p>
+<h2>How the list is built</h2>
+<p>It starts with your exact topic, adds common search shapes such as <em>how to</em>, <em>tutorial</em>, <em>for beginners</em> and <em>step by step</em> where they fit, then adds broader terms from the words in your topic. Anything you type in the extra-keywords box is placed near the front, because you know your niche better than a template does.</p>
+<p>Read the list before you paste it. Delete anything that does not honestly describe the video — relevance beats volume every time.</p>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<h2>Frequently asked questions</h2><details><summary>How many tags should a video have?</summary><p>YouTube allows 500 characters of tags in total. Most well-optimised videos use somewhere between 10 and 25 tags that mix one exact topic phrase, a few close variations and broader category terms.</p></details><details><summary>Do tags still matter for ranking?</summary><p>They matter less than your title, thumbnail and watch time, but they still help YouTube understand misspellings, alternate phrasings and the exact topic of a new upload. Treat them as supporting metadata, not a ranking trick.</p></details><details><summary>Should I copy a competitor&#x27;s tags?</summary><p>No. Tags that do not describe your own video can be treated as misleading metadata. Use tags that honestly match your content.</p></details><details><summary>Why is there a character counter?</summary><p>YouTube Studio rejects tag lists over 500 characters. The counter here turns red before you paste, so you never lose the list to an error message.</p></details>
+<div class="ad-slot" aria-hidden="true"></div>
+<div class="ad-slot" aria-hidden="true"></div>
+<h2>More tools in the studio</h2><div class="toolgrid"><div class="card"><span class="num">01</span><h3><a href="youtube-thumbnail-downloader.html">Thumbnail Downloader</a></h3><p>Get the cover image from any public video, in every size YouTube stores.</p><a class="btn small ghost" href="youtube-thumbnail-downloader.html">Open tool</a></div><div class="card"><span class="num">03</span><h3><a href="youtube-title-generator.html">Title Generator</a></h3><p>A page of honest, clickable title options for your topic — pick, tweak, publish.</p><a class="btn small ghost" href="youtube-title-generator.html">Open tool</a></div><div class="card"><span class="num">04</span><h3><a href="youtube-description-generator.html">Description Generator</a></h3><p>A structured description with chapters, links and hashtags — fill the brackets, paste, done.</p><a class="btn small ghost" href="youtube-description-generator.html">Open tool</a></div><div class="card"><span class="num">05</span><h3><a href="youtube-hashtag-generator.html">Hashtag Generator</a></h3><p>Relevant hashtags for your topic, grouped and ready to copy into your description.</p><a class="btn small ghost" href="youtube-hashtag-generator.html">Open tool</a></div></div>
+<div class="ad-slot" aria-hidden="true"></div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h4>TubeCraft Studio</h4><p style="margin:0">Five focused tools for people who publish on YouTube. Free, in your browser, no sign-up.</p></div>
+<div><h4>Tools</h4><ul><li><a href="youtube-thumbnail-downloader.html">YouTube Thumbnail Downloader</a></li><li><a href="youtube-tag-generator.html">YouTube Tag Generator</a></li><li><a href="youtube-title-generator.html">YouTube Title Generator</a></li><li><a href="youtube-description-generator.html">YouTube Description Generator</a></li><li><a href="youtube-hashtag-generator.html">YouTube Hashtag Generator</a></li></ul></div>
+<div><h4>More free tools</h4><ul><li><a href="https://huain12.github.io/youtube-downloader-tools/">YouTube Downloader Tools</a></li><li><a href="https://huain12.github.io/mp3-tools/">MP3 Tools</a></li><li><a href="https://huain12.github.io/mp4-tools/">MP4 Tools</a></li></ul></div>
+<div><h4>Site</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+</div>
+<div class="legal">© 2026 TubeCraft Studio. Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC. Thumbnails and video metadata belong to their respective creators.</div>
+</div></footer>
+<script src="assets/tools.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/ads.js"></script>
+</body></html>
