@@ -98,4 +98,76 @@ document.addEventListener("DOMContentLoaded",function(){
 <script src="assets/tools.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/ads.js"></script>
+<!-- dl-gate-v1: free download, one ad first, then download unlocks -->
+<script>
+(function(){
+"use strict";
+var SMARTLINK_URL="https://asiafilm.org/4/a94b6b0340372cd20a1033f086a19c17";
+var pending=null;
+function isDownload(el){
+  if(!el||el.id.indexOf("dl-gate")===0) return false;
+  var txt=(el.textContent||"").replace(/\s+/g," ").trim();
+  var sig=(el.id+" "+(typeof el.className==="string"?el.className:"")+" "+txt).toLowerCase();
+  if(el.tagName==="A"){
+    var href=el.getAttribute("href")||"";
+    if(/^(blob:|data:)/i.test(href)) return true;
+    if(el.hasAttribute("download")) return true;
+    if(/\.(zip|png|jpe?g|webp|gif|mp3|mp4|wav|m4a|txt|srt|vtt|pdf|docx?)(\?|#|$)/i.test(href)) return true;
+    return false; /* page/navigation links are never gated */
+  }
+  if(el.hasAttribute("data-download")) return true;
+  if(/\b(download|export)\b/.test(sig)) return true;
+  if(el.id==="captureBtn") return true;
+  return false;
+}
+function buildModal(){
+  if(document.getElementById("dl-gate-modal")) return;
+  var m=document.createElement("div");
+  m.id="dl-gate-modal";
+  m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","Free download");
+  m.style.cssText="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:16px";
+  m.innerHTML='<div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:16px;padding:24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
+    +'<h2 style="margin:0 0 10px;font-size:22px">Free Download</h2>'
+    +'<p style="margin:0 0 8px;line-height:1.5">Your download is <strong>100% free</strong>. First, <strong>one ad will open in a new tab</strong>.</p>'
+    +'<p style="margin:0 0 16px;line-height:1.5">After the ad opens, come back to this tab — the <strong>Download button below will become active</strong>, then press it to get your file.</p>'
+    +'<button id="dl-gate-step1" type="button" style="display:block;width:100%;padding:13px;margin:0 0 10px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:700;font-size:16px;cursor:pointer">Step 1: Open Ad &amp; Continue</button>'
+    +'<button id="dl-gate-step2" type="button" disabled style="display:block;width:100%;padding:13px;margin:0 0 10px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;font-size:16px;cursor:pointer;opacity:.45">Step 2: Download Now</button>'
+    +'<button id="dl-gate-close" type="button" style="background:none;border:0;color:#555;cursor:pointer;text-decoration:underline;font-size:14px">Cancel</button>'
+    +'</div>';
+  document.body.appendChild(m);
+  document.getElementById("dl-gate-close").addEventListener("click",closeModal);
+  m.addEventListener("click",function(e){if(e.target===m)closeModal();});
+  document.getElementById("dl-gate-step1").addEventListener("click",function(){
+    window.open(SMARTLINK_URL,"_blank","noopener");
+    var b=document.getElementById("dl-gate-step2");
+    b.disabled=false; b.style.opacity="1";
+    this.textContent="Ad opened — now press Download below";
+  });
+  document.getElementById("dl-gate-step2").addEventListener("click",function(){
+    var el=pending; closeModal();
+    if(!el) return;
+    el.setAttribute("data-dl-gate-unlocked","1");
+    el.click();
+    setTimeout(function(){el.removeAttribute("data-dl-gate-unlocked");},500);
+  });
+}
+function closeModal(){
+  var m=document.getElementById("dl-gate-modal");
+  if(m) m.style.display="none";
+  pending=null;
+}
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("button,a,[data-download]"):null;
+  if(!el||el.hasAttribute("data-dl-gate-unlocked")) return;
+  if(!isDownload(el)) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  buildModal();
+  pending=el;
+  var s2=document.getElementById("dl-gate-step2");
+  s2.disabled=true; s2.style.opacity=".45";
+  document.getElementById("dl-gate-step1").textContent="Step 1: Open Ad & Continue";
+  document.getElementById("dl-gate-modal").style.display="flex";
+},true);
+})();
+</script>
 </body></html>
